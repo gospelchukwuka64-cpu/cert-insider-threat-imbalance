@@ -1,0 +1,173 @@
+Verification run: 2026-11-29 10:07
+  all_runs_summary.csv  md5 e62786566ab224c6b22dca7e6419ae3b
+  threshold_sweep.csv  md5 ea8e89820f246701c7492f4a1f76a9d5
+  alert_budget.csv  md5 3d89fe690c2a49a8d90c7d588dfcbb80
+  ensemble_results.csv  md5 ef9e091a55b234f56d6fb12dcfeef827
+  per_insider_r62.csv  md5 e09c4f5119010c09758d970119a3e002
+
+===== all_runs_summary.csv: 60 rows (expected 60) x 20 columns =====
+  version configuration  seed  tp  fp    fn       tn  precision    recall        f1    auc_pr  accuracy  n_train  n_train_malicious   n_test  n_test_malicious  n_synthetic  sampling_ratio  runtime_s             source_file
+0    r4.2      baseline    42  14   0  1465  1556175        1.0  0.009466  0.018754  0.015919  0.999059  3870540               3514  1557654              1479            0             NaN      414.4    baseline_seed42.json
+1    r4.2      baseline     7   9   0  1470  1556175        1.0  0.006085  0.012097  0.013579  0.999056  3870540               3514  1557654              1479            0             NaN      456.0     baseline_seed7.json
+2    r4.2      baseline   123   9   0  1470  1556175        1.0  0.006085  0.012097  0.015632  0.999056  3870540               3514  1557654              1479            0             NaN      472.6   baseline_seed123.json
+3    r4.2      baseline  2024  12   0  1467  1556175        1.0  0.008114  0.016097  0.015666  0.999058  3870540               3514  1557654              1479            0             NaN      512.2  baseline_seed2024.json
+4    r4.2      baseline    99  14   0  1465  1556175        1.0  0.009466  0.018754  0.015864  0.999059  3870540               3514  1557654              1479            0             NaN      476.3    baseline_seed99.json
+
+===== threshold_sweep.csv: 600 rows (expected 600) x 8 columns =====
+  version configuration  seed  threshold   tp     fp    recall  precision
+0    r4.2      baseline    42      0.001  195  13914  0.131846   0.013821
+1    r4.2      baseline    42      0.003  195  13904  0.131846   0.013831
+2    r4.2      baseline    42      0.010  195  13753  0.131846   0.013980
+3    r4.2      baseline    42      0.020  109   5223  0.073698   0.020443
+4    r4.2      baseline    42      0.050   58   1800  0.039216   0.031216
+
+===== alert_budget.csv: 480 rows (expected 480) x 6 columns =====
+  version configuration  seed  alerts_per_day  malicious_found  precision_at_budget
+0    r4.2      baseline    42               1               21             0.137255
+1    r4.2      baseline    42              10               52             0.033987
+2    r4.2      baseline    42              25               84             0.021961
+3    r4.2      baseline    42              50              123             0.016078
+4    r4.2      baseline    42             100              195             0.012745
+
+===== ensemble_results.csv: 1,280 rows (expected 1,280) x 7 columns =====
+  version combination  seed  alerts_per_day  malicious_found  best_single_found  difference
+0    r4.2     all_six    42               1               19                 21          -2
+1    r4.2     all_six    42              10               39                 52         -13
+2    r4.2     all_six    42              25               95                102          -7
+3    r4.2     all_six    42              50              144                140           4
+4    r4.2     all_six    42             100              158                195         -37
+
+===== per_insider_r62.csv: 60 rows (expected 60) x 8 columns =====
+  configuration  seed insider_id  scenario  events_in_test  events_detected  detection_rate  detection_threshold
+0      baseline    42    CDE1846         4             134                0             0.0                 0.01
+1      baseline    42    CMP2946         2             141                0             0.0                 0.01
+2      baseline     7    CDE1846         4             134                0             0.0                 0.01
+3      baseline     7    CMP2946         2             141                0             0.0                 0.01
+4      baseline   123    CDE1846         4             134                0             0.0                 0.01
+
+===== 0. FILES PRESENT AND SIZED CORRECTLY =====
+all_runs_summary.csv row count                                       got 60                         expected 60                       -> PASS
+threshold_sweep.csv row count                                        got 600                        expected 600                      -> PASS
+alert_budget.csv row count                                           got 480                        expected 480                      -> PASS
+ensemble_results.csv row count                                       got 1280                       expected 1280                     -> PASS
+per_insider_r62.csv row count                                        got 60                         expected 60                       -> PASS
+README.txt present                                                   got True                       expected True                     -> PASS
+README carries the float32, ADASYN, threshold, ensemble-cap and run-time notes got all present                expected all present              -> PASS
+60 distinct runs in the master file                                  got 60                         expected 60                       -> PASS
+
+===== 1. THE TABLES YOU ALREADY PRODUCED (Cell G output) must be reproducible from the CSVs =====
+per-class table r4.2 equals the saved Cell G table                   got True                       expected True                     -> PASS
+precision-within-budget table r4.2 equals the saved Cell G table     got True                       expected True                     -> PASS
+per-class table r6.2 equals the saved Cell G table                   got True                       expected True                     -> PASS
+precision-within-budget table r6.2 equals the saved Cell G table     got True                       expected True                     -> PASS
+
+===== 2. THE FIVE FIGURES YOU LISTED =====
+baseline r4.2 true positives, mean                                   got 11.6                       expected 11.6                     -> PASS
+CTGAN r4.2 precision %                                               got 4.3 ± 2.1                  expected 4.3 ± 2.1                -> PASS
+CTGAN r6.2 AUC-PR                                                    got 0.39277 ± 0.02009          expected 0.39277 ± 0.02009        -> PASS
+SMOTE r6.2 AUC-PR                                                    got 0.06197 ± 0.05716          expected 0.06197 ± 0.05716        -> PASS
+CTGAN r6.2 precision at 1 alert/day                                  got 66.07%                     expected 66%                      -> PASS
+
+===== 3. RE-RUN SUMMARY: r4.2 means at the default threshold and at 0.01 =====
+r4.2 baseline true positives at 0.5, mean                            got 11.60                      expected 11.6                     -> PASS
+r4.2 cost_sensitive true positives at 0.5, mean                      got 3.20                       expected 3.2                      -> PASS
+r4.2 smote true positives at 0.5, mean                               got 9.00                       expected 9.0                      -> PASS
+r4.2 borderline_smote true positives at 0.5, mean                    got 9.00                       expected 9.0                      -> PASS
+r4.2 adasyn true positives at 0.5, mean                              got 9.00                       expected 9.0                      -> PASS
+r4.2 ctgan true positives at 0.5, mean                               got 9.60                       expected 9.6                      -> PASS
+r4.2 baseline false positives at 0.5                                 got 0.0 ± 0.0                  expected 0 ± 0                    -> PASS
+r4.2 cost_sensitive false positives at 0.5                           got 0.0 ± 0.0                  expected 0 ± 0                    -> PASS
+r4.2 ctgan false positives at 0.5                                    got 267.6 ± 142.3              expected 268 ± 142                -> PASS
+   (information) true / false positives at the default threshold, mean ± sd, five seeds:
+    r4.2 {'baseline': '11.6 ± 2.5 / 0.0 ± 0.0', 'cost_sensitive': '3.2 ± 2.2 / 0.0 ± 0.0', 'smote': '9.0 ± 0.0 / 0.6 ± 0.5', 'borderline_smote': '9.0 ± 0.0 / 0.8 ± 0.4', 'adasyn': '9.0 ± 0.0 / 1.6 ± 2.1', 'ctgan': '9.6 ± 0.5 / 267.6 ± 142.3'}
+    r6.2 {'baseline': '0.0 ± 0.0 / 0.0 ± 0.0', 'cost_sensitive': '0.0 ± 0.0 / 0.0 ± 0.0', 'smote': '0.0 ± 0.0 / 0.0 ± 0.0', 'borderline_smote': '0.0 ± 0.0 / 0.0 ± 0.0', 'adasyn': '0.0 ± 0.0 / 0.0 ± 0.0', 'ctgan': '4.2 ± 9.4 / 0.0 ± 0.0'}
+r4.2 baseline found at threshold 0.01, mean                          got 184.0                      expected 184.0                    -> PASS
+r4.2 cost_sensitive found at threshold 0.01, mean                    got 142.4                      expected 142.4                    -> PASS
+r4.2 smote found at threshold 0.01, mean                             got 231.2                      expected 231.2                    -> PASS
+r4.2 borderline_smote found at threshold 0.01, mean                  got 228.2                      expected 228.2                    -> PASS
+r4.2 adasyn found at threshold 0.01, mean                            got 232.2                      expected 232.2                    -> PASS
+r4.2 ctgan found at threshold 0.01, mean                             got 275.2                      expected 275.2                    -> PASS
+r4.2 CTGAN false positives at 0.01, mean                             got 155,256                    expected 155,256                  -> PASS
+
+===== 4. FIRST-SEMESTER SEED-42 OUTPUTS (independent of the report; a mismatch may reflect library versions) =====
+r4.2 baseline seed 42 at threshold 0.001                             got 195 TP, 13,914 FP          expected 195 TP, 13,914 FP        -> PASS
+r4.2 baseline seed 42 found at 1,000 alerts/day (ranking ceiling)    got 195                        expected 195                      -> PASS
+r4.2 cost_sensitive seed 42 at threshold 0.001                       got 143 TP, 9,019 FP           expected 143 TP, 9,019 FP         -> PASS
+r4.2 cost_sensitive seed 42 found at 1,000 alerts/day (ranking ceiling) got 143                        expected 143                      -> PASS
+r4.2 smote seed 42 at threshold 0.001                                got 236 TP, 63,455 FP          expected 236 TP, 63,455 FP        -> PASS
+r4.2 smote seed 42 found at 1,000 alerts/day (ranking ceiling)       got 236                        expected 236                      -> PASS
+r4.2 borderline_smote seed 42 at threshold 0.001                     got 222 TP, 85,705 FP          expected 222 TP, 85,705 FP        -> PASS
+r4.2 borderline_smote seed 42 found at 1,000 alerts/day (ranking ceiling) got 222                        expected 222                      -> PASS
+r4.2 adasyn seed 42 at threshold 0.001                               got 230 TP, 77,885 FP          expected 230 TP, 77,885 FP        -> PASS
+r4.2 adasyn seed 42 found at 1,000 alerts/day (ranking ceiling)      got 230                        expected 230                      -> PASS
+
+===== 5. r6.2 FACTS FROM THE RUN OUTPUTS =====
+r6.2 runs that flagged anything at 0.5                               got 1                          expected 1                        -> PASS
+  ... that run                                                       got ctgan seed 7: 21 TP, 0 FP  expected ctgan seed 7: 21 TP, 0 FP -> PASS
+r6.2 CTGAN found at threshold 0.01, mean                             got 116.4                      expected 116.4                    -> PASS
+r6.2 CTGAN synthetic rows, all five seeds                            got 7,394,390                  expected 7,394,390                -> PASS
+SMOTE synthetic rows per run (r4.2 / r6.2)                           got 383,188 / 1,478,878        expected 383,188 / 1,478,878      -> PASS
+ADASYN synthetic rows per run (r4.2 / r6.2)                          got 383,730 / 1,478,867        expected 383,730 / 1,478,867      -> PASS
+baseline and cost-sensitive synthetic rows                           got 0                          expected 0                        -> PASS
+insider totals in the r6.2 test period (scenario 4 / scenario 2)     got 134 / 141                  expected 134 / 141                -> PASS
+CTGAN scenario 4 insider: detected per seed (min to max)             got 116 to 117                 expected 116 to 117               -> PASS
+Scenario 2 insider: detections across all 30 runs                    got 0                          expected 0                        -> PASS
+                           events  detected_mean  rate_mean
+configuration    scenario                                  
+adasyn           2            141            0.0      0.000
+                 4            134            1.0      0.007
+baseline         2            141            0.0      0.000
+                 4            134            0.0      0.000
+borderline_smote 2            141            0.0      0.000
+                 4            134            0.0      0.000
+cost_sensitive   2            141            0.0      0.000
+                 4            134            0.0      0.000
+ctgan            2            141            0.0      0.000
+                 4            134          116.4      0.869
+smote            2            141            0.0      0.000
+                 4            134           50.6      0.378
+   (information) scenario 4 detections per seed, SMOTE and ADASYN:
+configuration  adasyn  smote
+seed                        
+7                   0     43
+42                  0      0
+99                  0     70
+123                 5     70
+2024                0     70
+SMOTE scenario 4 detections by seed (7, 42, 99, 123, 2024)           got [43, 0, 70, 70, 70]        expected [43, 0, 70, 70, 70]      -> PASS
+ADASYN scenario 4 detections: seed 123 / all other seeds             got 5 / 0                      expected 5 / 0                    -> PASS
+
+===== 6. COMBINING (ensemble) HEADLINES FROM THE RUN OUTPUTS =====
+r4.2 all six at 1,000/day: found, best single                        got 329.8, 271.8               expected 329.8, 271.8             -> PASS
+r4.2 best combination at 10/day                                      got best gain -4.8             expected none ahead               -> PASS
+r4.2 best combination at 25/day                                      got baseline+cost_sensitive +4.6 (4/5) expected baseline+cost_sensitive +4.6 (4/5) -> PASS
+r4.2 best combination at 50/day                                      got baseline+cost_sensitive +5.0 (3/5) expected baseline+cost_sensitive +5.0 (3/5) -> PASS
+r4.2 best combination at 100/day                                     got baseline+cost_sensitive +15.4 (5/5) expected baseline+cost_sensitive +15.4 (5/5) -> PASS
+r4.2 best combination at 250/day                                     got baseline+cost_sensitive +26.2 (5/5) expected baseline+cost_sensitive +26.2 (5/5) -> PASS
+r4.2 best combination at 500/day                                     got baseline+smote +30.0 (5/5) expected baseline+smote +30.0 (5/5) -> PASS
+r4.2 best combination at 1000/day                                    got all_six +58.0 (5/5)        expected all_six +58.0 (5/5)      -> PASS
+r6.2 (Table 4.7 budgets, the five original combinations): rows ahead of best single got 0                          expected 0                        -> PASS
+   (information) r6.2 at 1 alert/day, a budget Table 4.7 does not report: 0 of 80 rows where a combination is ahead
+   (information) best of ALL 16 combinations on r4.2, mean gain by budget:
+            combination  alerts_per_day  difference
+borderline_smote+adasyn               1        -0.4
+baseline+cost_sensitive              10        -4.8
+baseline+cost_sensitive              25         4.6
+baseline+cost_sensitive              50         5.0
+baseline+cost_sensitive             100        15.4
+baseline+cost_sensitive             250        26.2
+         baseline+smote             500        30.0
+                all_six            1000        58.0
+   (information) r6.2, all 16 combinations, Table 4.7 budgets: 0 rows ahead of the best single
+
+===== 7. THE FIVE FILES MUST AGREE WITH EACH OTHER =====
+confusion matrix adds up (tp+fn = malicious, all four = test events) got 0                          expected 0                        -> PASS
+sweep: true positives never rise as the threshold rises              got 0                          expected 0                        -> PASS
+budget: malicious found never falls as the budget grows              got 0                          expected 0                        -> PASS
+per-insider detections sum to the sweep true positives at 0.01 (r6.2, 30 runs) got 0                          expected 0                        -> PASS
+sweep at 0.5 equals the master file in all 60 runs                   got 0                          expected 0                        -> PASS
+
+===== 8. CHAPTER 4 CELLS I COULD NOT TRACE TO A RUN OUTPUT (the CSV is the authority; correct the report if these differ) =====
+all 42 Table 4.6 cells and 14 Table 4.7 cells match the CSV
+
+69 of 69 checks PASS
